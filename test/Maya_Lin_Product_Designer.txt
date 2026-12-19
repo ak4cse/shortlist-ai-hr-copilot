@@ -1,0 +1,17 @@
+MAYA LIN
+Senior Product Designer | Remote (Singapore / APAC) | maya.lin@designcraft.co
+
+SUMMARY
+5 years of experience designing B2B SaaS products, Figma Design Systems, and AI copilot interfaces.
+
+EXPERIENCE
+Senior Product Designer — FlowMind AI (2022 - Present)
+• Led end-to-end UX for an AI meeting & workflow assistant in Figma; boosted weekly active retention by 31%.
+• Built a tokenized Figma Design System (110+ components) with WCAG AA accessibility compliance.
+• Conducted 35+ user research interviews and usability tests across enterprise teams.
+
+Product Designer — CloudDesk (2020 - 2022)
+• Redesigned onboarding and reporting dashboards, reducing customer support tickets by 27%.
+
+SKILLS
+Figma, Design Systems, User Research, Prototyping, B2B SaaS, AI UX, Accessibility, Data Visualization
