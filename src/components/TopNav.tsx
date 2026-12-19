@@ -109,12 +109,12 @@ export const TopNav: React.FC<TopNavProps> = ({
           <button
             onClick={onOpenSettings}
             className={`nb-btn px-3 py-1.5 text-xs ${
-              geminiKeySet ? 'bg-[#C7F0D2]' : 'bg-[#FFFFFF]'
+              geminiKeySet ? 'bg-[#E5D4FF]' : 'bg-[#C7F0D2]'
             }`}
-            title="Configure AI Engine"
+            title="AI Engine Settings"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>{geminiKeySet ? 'Gemini AI Active' : 'Local Rubric Engine'}</span>
+            <span>{geminiKeySet ? 'Gemini AI Active' : 'Shortlist AI · Ready'}</span>
           </button>
         </div>
       </div>

@@ -50,15 +50,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 font-semibold text-[#1F2421]">
                 <Cpu className="h-4 w-4" />
-                <span>Local Semantic &amp; Rubric Engine</span>
+                <span>Shortlist Built-in AI Engine</span>
               </div>
               <span className="nb-badge bg-[#C7F0D2] px-2 py-0.5 text-[11px]">
-                Always Ready
+                Active · Zero Setup
               </span>
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-[#575E5A]">
-              Zero-latency, 100% private deterministic scoring. Extracts skills, aliases,
-              quantified impact metrics, experience depth, and direct evidence quotes offline.
+              Zero-latency, 100% private semantic &amp; rubric scoring. Extracts skills, aliases,
+              quantified impact metrics, experience depth, and direct evidence quotes out of the box
+              with no external API key required.
             </p>
           </div>
 
@@ -66,7 +67,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 font-semibold text-[#1F2421]">
                 <Sparkles className="h-4 w-4" />
-                <span>Gemini 2.5 Flash (Optional Upgrade)</span>
+                <span>Custom Gemini 2.5 Flash Key (Optional BYOK)</span>
               </div>
               {geminiKey ? (
                 <span className="nb-badge bg-[#C7F0D2] px-2 py-0.5 text-[11px]">

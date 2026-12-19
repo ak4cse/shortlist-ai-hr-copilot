@@ -24,6 +24,14 @@
 
 ---
 
+## Zero-Setup Ready (For Judges & Reviewers)
+
+- **No API Key Required:** Every feature — batch `.pdf` / `.docx` / `.txt` parsing, candidate ranking, live rubric sliders, evidence quotes, tailored interview questions, 1-click outreach drafts, JD inclusivity audit, platform recommendations, and CSV/Markdown export — runs out of the box with zero configuration or `.env` files.
+- **Optional BYOK LLM Mode:** Click **Shortlist AI · Ready** in the top bar if you wish to connect a personal Gemini 2.5 Flash API key.
+- **Persistent Workspace:** All uploaded resumes, shortlist decisions, notes, and rubric weights persist automatically in `localStorage` across page refreshes.
+
+---
+
 ## Core Capabilities
 
 Hiring teams do not need another black-box resume classifier — they need **explainable picks**, **rubric control**, and **actionable next steps**:
