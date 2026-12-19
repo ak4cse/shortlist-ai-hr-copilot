@@ -8,6 +8,7 @@ import {
   XCircle,
   ChevronRight,
   MapPin,
+  Trash2,
 } from 'lucide-react';
 import type { AnalyzedCandidate, CandidateStatus, CandidateTier } from '../types';
 
@@ -17,6 +18,7 @@ interface CandidateCardProps {
   isSelectedForCompare: boolean;
   onToggleCompare: (id: string) => void;
   onStatusChange: (id: string, status: CandidateStatus) => void;
+  onDelete: (id: string) => void;
   onInspect: (candidate: AnalyzedCandidate) => void;
 }
 
@@ -33,6 +35,7 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({
   isSelectedForCompare,
   onToggleCompare,
   onStatusChange,
+  onDelete,
   onInspect,
 }) => {
   const tierStyle = TIER_STYLES[candidate.tier];
@@ -192,14 +195,25 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({
           </label>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onInspect(candidate)}
-          className="nb-btn bg-[#E5D4FF] px-3 py-1 text-xs"
-        >
-          <span>X-Ray &amp; Questions</span>
-          <ChevronRight className="h-3.5 w-3.5" />
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => onDelete(candidate.id)}
+            className="nb-btn bg-[#FFFFFF] px-2 py-1 text-xs text-[#7F1D1D] hover:bg-[#FFD0D0]"
+            title="Remove candidate from batch"
+            aria-label={`Delete ${candidate.name}`}
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onInspect(candidate)}
+            className="nb-btn bg-[#E5D4FF] px-3 py-1 text-xs"
+          >
+            <span>X-Ray &amp; Questions</span>
+            <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
       </div>
     </article>
   );

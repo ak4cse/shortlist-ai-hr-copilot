@@ -7,6 +7,7 @@ import {
   Sparkles,
   FilePlus2,
   RotateCcw,
+  Trash2,
 } from 'lucide-react';
 import type { RoleConfig } from '../types';
 
@@ -17,6 +18,7 @@ interface RoleRubricPanelProps {
   onPasteResume: (name: string, text: string) => void;
   onRunAnalysis: () => void;
   onResetSamples: () => void;
+  onClearAll: () => void;
   isAnalyzing: boolean;
   resumeCount: number;
 }
@@ -28,6 +30,7 @@ export const RoleRubricPanel: React.FC<RoleRubricPanelProps> = ({
   onPasteResume,
   onRunAnalysis,
   onResetSamples,
+  onClearAll,
   isAnalyzing,
   resumeCount,
 }) => {
@@ -97,19 +100,32 @@ export const RoleRubricPanel: React.FC<RoleRubricPanelProps> = ({
     <aside className="space-y-4">
       {/* Batch Resume Upload Card */}
       <div className="nb-card bg-[#FFFFFF] p-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-base font-bold text-[#1F2421]">
             1. Resume Batch ({resumeCount})
           </h2>
-          <button
-            type="button"
-            onClick={onResetSamples}
-            className="flex items-center gap-1 text-xs font-semibold text-[#575E5A] hover:text-[#1F2421] cursor-pointer"
-            title="Restore demo resume batch"
-          >
-            <RotateCcw className="h-3 w-3" />
-            Reset Demo
-          </button>
+          <div className="flex items-center gap-2.5">
+            {resumeCount > 0 && (
+              <button
+                type="button"
+                onClick={onClearAll}
+                className="flex items-center gap-1 text-xs font-semibold text-[#9B1C1C] hover:underline cursor-pointer"
+                title="Remove all resumes"
+              >
+                <Trash2 className="h-3 w-3" />
+                Clear
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onResetSamples}
+              className="flex items-center gap-1 text-xs font-semibold text-[#575E5A] hover:text-[#1F2421] cursor-pointer"
+              title="Restore demo resume batch"
+            >
+              <RotateCcw className="h-3 w-3" />
+              Reset Demo
+            </button>
+          </div>
         </div>
 
         <div

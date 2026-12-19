@@ -200,15 +200,21 @@ export function App() {
         return;
       }
 
-      const updatedResumes = [...valid, ...resumes];
-      setResumes(updatedResumes);
+      const uploadedNames = new Set(valid.map((v) => v.fileName.toLowerCase()));
+      setResumes((prev) => [
+        ...valid,
+        ...prev.filter((r) => !uploadedNames.has(r.fileName.toLowerCase())),
+      ]);
 
       if (geminiKey) {
         const analyzedNew = await Promise.all(
           valid.map((r) => analyzeResumeWithGemini(r, role, geminiKey))
         );
         setCandidates((prev) =>
-          [...analyzedNew, ...prev].sort((a, b) => b.overallScore - a.overallScore)
+          [
+            ...analyzedNew,
+            ...prev.filter((c) => !uploadedNames.has(c.fileName.toLowerCase())),
+          ].sort((a, b) => b.overallScore - a.overallScore)
         );
       }
     } catch (err) {
@@ -285,6 +291,18 @@ export function App() {
     setCandidates((prev) => prev.map((c) => (c.id === id ? { ...c, recruiterNotes } : c)));
   };
 
+  const handleDeleteCandidate = (id: string) => {
+    setResumes((prev) => prev.filter((r) => r.id !== id));
+    setCompareIds((prev) => prev.filter((cid) => cid !== id));
+    if (inspectedId === id) setInspectedId(null);
+  };
+
+  const handleClearAllResumes = () => {
+    setResumes([]);
+    setCompareIds([]);
+    setInspectedId(null);
+  };
+
   const handleToggleCompare = (id: string) => {
     setCompareIds((prev) =>
       prev.includes(id)
@@ -352,6 +370,7 @@ export function App() {
                 onPasteResume={handlePasteResume}
                 onRunAnalysis={handleRunFullAnalysis}
                 onResetSamples={() => handlePresetChange(presetKey)}
+                onClearAll={handleClearAllResumes}
                 isAnalyzing={isAnalyzing}
                 resumeCount={resumes.length}
               />
@@ -484,6 +503,7 @@ export function App() {
                         isSelectedForCompare={compareIds.includes(candidate.id)}
                         onToggleCompare={handleToggleCompare}
                         onStatusChange={handleStatusChange}
+                        onDelete={handleDeleteCandidate}
                         onInspect={(c) => setInspectedId(c.id)}
                       />
                     );
