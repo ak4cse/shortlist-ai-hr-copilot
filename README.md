@@ -4,6 +4,7 @@
   <br /><br />
 
   [![Live Demo](https://img.shields.io/badge/LIVE_DEMO-Visit_Shortlist-C7F0D2?style=for-the-badge&logo=githubpages&logoColor=1F2421&labelColor=1F2421)](https://ak4cse.me/shortlist-ai-hr-copilot/)
+  [![Demo Video](https://img.shields.io/badge/DEMO_VIDEO-Watch_on_YouTube-FFD6D6?style=for-the-badge&logo=youtube&logoColor=1F2421&labelColor=1F2421)](https://youtu.be/RtOQgLtb-dg)
   [![React](https://img.shields.io/badge/React_19-TypeScript-CBE7FF?style=for-the-badge&logo=react&logoColor=1F2421&labelColor=1F2421)](https://react.dev/)
   [![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-Soft_Neo--Brutalist-FFE885?style=for-the-badge&logo=tailwindcss&logoColor=1F2421&labelColor=1F2421)](https://tailwindcss.com/)
   [![Gemini AI](https://img.shields.io/badge/Hybrid_AI-Local_Rubric_+_Gemini_2.5-E5D4FF?style=for-the-badge&labelColor=1F2421)](https://ai.google.dev/)
@@ -15,6 +16,8 @@
 
   <p>
     <a href="https://ak4cse.me/shortlist-ai-hr-copilot/"><strong>Launch Live App</strong></a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://youtu.be/RtOQgLtb-dg"><strong>Watch Demo Video</strong></a>
     &nbsp;&middot;&nbsp;
     <a href="#test-resumes-included"><strong>Sample Resumes (/test)</strong></a>
     &nbsp;&middot;&nbsp;
